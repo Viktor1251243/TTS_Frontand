@@ -158,6 +158,45 @@
     margin-bottom:12px;
     transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
+  .panel-label-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .panel-label-row .panel-label{
+    margin-bottom:0;
+  }
+  .lock-btn{
+    width:32px;
+    height:32px;
+    padding:0;
+    border-radius:8px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--panel-alt);
+    border:1px solid var(--border);
+    color:var(--text-muted);
+  }
+  .lock-btn:hover{border-color:var(--amber);color:var(--text);}
+  .lock-btn.locked{
+    color:var(--amber);
+    border-color:var(--amber);
+  }
+  .lock-btn .material-symbols-outlined{font-size:18px;}
+  .lock-wrap{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .lock-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
   textarea{
     width:100%;
     min-height:160px;
@@ -439,6 +478,64 @@
     display: flex;
     gap: 6px;
   }
+
+  /* Templates */
+  .template-save-row{
+    display:flex;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .template-save-row input[type="text"]{
+    flex-grow:1;
+    padding:12px 14px;
+    font-size:14px;
+  }
+  .template-save-row button{
+    width:auto;
+    white-space:nowrap;
+    padding:12px 18px;
+    flex-shrink:0;
+  }
+  .template-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .template-item{
+    background:var(--panel-alt);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:10px 12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .template-info{
+    flex-grow:1;
+    overflow:hidden;
+  }
+  .template-name{
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    margin-bottom:4px;
+  }
+  .template-meta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--text-muted);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .template-actions{
+    display:flex;
+    gap:6px;
+    flex-shrink:0;
+  }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
   body.light-theme {
@@ -471,11 +568,12 @@
 <div class="header-title"><div><span class="" style="background: linear-gradient(90deg, #BB9AF7, #7AA2F7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.05em;">VITORA TTS</span></div><button class="btn-secondary btn-icon" id="themeToggle" style="width: 40px; height: 40px; border-radius: 50%; margin-right: 8px;" title="Переключить тему"><span class="material-symbols-outlined" id="themeIcon">light_mode</span></button><a aria-label="Telegram channel" class="tg-link" href="https://t.me/zelvia_ai" id="tg_link" target="_blank"><svg height="18" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2m4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19c-.14.75-.42 1-.68 1.03c-.58.05-1.02-.38-1.58-.75c-.88-.58-1.38-.94-2.23-1.5c-.99-.65-.35-1.01.22-1.59c.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02c-.09.02-1.49.95-4.22 2.79c-.4.27-.76.41-1.08.4c-.36-.01-1.04-.2-1.55-.37c-.63-.2-1.12-.31-1.08-.66c.02-.18.27-.36.74-.55c2.92-1.27 4.86-2.11 5.83-2.51c2.78-1.16 3.35-1.36 3.73-1.36c.08 0 .27.02.39.12c.1.08.13.19.14.27c-.01.06.01.24 0 .38" fill="#58bced"></path></svg><span class="">Поддержка</span></a></div>
 <!-- Описание -->
 <p class="header-desc">Озвучка текста виртуальным голосом</p>
+<p class="header-desc">При ошибки генераций попробуйте добавить точку в конце!</p>
 </header>
 <div class="panel" data-panel="text">
 <div class="panel-label">Текст</div>
 <textarea id="text" maxlength="6000" placeholder="Введите текст для озвучки…"></textarea>
-<div class="charcount"><span class="" id="charcount">20</span> / 6000</div>
+<div class="charcount"><span class="" id="charcount">0</span> / 6000</div>
 <div class="busy-overlay">
 <div class="aads-ad mobile-ad">
 <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
@@ -485,7 +583,7 @@
 </div>
 </div>
 <div class="panel" data-panel="params">
-<div class="panel-label">Параметры голоса</div>
+<div class="panel-label-row"><div class="panel-label">Параметры голоса</div><div class="lock-wrap"><span class="lock-label">Блокировка</span><button class="lock-btn" id="voiceLockBtn" title="Заблокировать параметры" type="button"><span class="material-symbols-outlined" id="voiceLockIcon">lock_open</span></button></div></div>
 <div class="grid">
 <div class="field">
 <label class="" for="voice">Голос</label>
@@ -507,6 +605,14 @@
 <div class="busy-text">Генерация<span class="dot-anim"><span class="">.</span><span class="">.</span><span class="">.</span></span></div>
 </div>
 </div>
+<div class="panel" data-panel="templates">
+<div class="panel-label">Шаблоны настроек</div>
+<div class="template-save-row">
+<input id="templateName" maxlength="40" placeholder="Название шаблона…" type="text"/>
+<button class="btn-secondary" id="saveTemplateBtn" type="button">Сохранить</button>
+</div>
+<div class="template-list" id="templateList"></div>
+</div>
 <div class="status ok" id="status">Готово.</div>
 <div class="player-ui active" id="playerUi">
 <div class="player-controls">
@@ -516,9 +622,9 @@
 </button>
 </div>
 <div class="player-progress-container">
-<span class="player-time" id="currentTime">0:01</span>
+<span class="player-time" id="currentTime">0:00</span>
 <input class="progress-bar" id="progressBar" max="100" min="0" step="0.1" type="range" value="0"/>
-<span class="player-time" id="durationTime">0:02</span>
+<span class="player-time" id="durationTime">0:00</span>
 </div>
 </div>
 <div class="history-section">
@@ -555,23 +661,188 @@ const els = {
   progressBar: document.getElementById('progressBar'),
   currentTime: document.getElementById('currentTime'),
   durationTime: document.getElementById('durationTime'),
-  historyList: document.getElementById('historyList')
+  historyList: document.getElementById('historyList'),
+  voiceLockBtn: document.getElementById('voiceLockBtn'),
+  voiceLockIcon: document.getElementById('voiceLockIcon'),
+  templateName: document.getElementById('templateName'),
+  saveTemplateBtn: document.getElementById('saveTemplateBtn'),
+  templateList: document.getElementById('templateList')
 };
 
 const textPanel = document.querySelector('[data-panel="text"]');
 const paramsPanel = document.querySelector('[data-panel="params"]');
 let currentBlobUrl = null;
 let historyData = [];
+// История хранится только в памяти и очищается при перезагрузке страницы
+let voiceLocked = false;
+let isBusy = false;
 
-// Try to load history from localStorage on startup
+const TEMPLATES_KEY = 'vitora_templates';
+const LAST_SETTINGS_KEY = 'vitora_last_settings';
+let templatesData = [];
+
+// Загрузка шаблонов и последних настроек из localStorage
 try {
-  const savedHistory = localStorage.getItem('zelvia_history');
-  if (savedHistory) {
-    historyData = JSON.parse(savedHistory);
-  }
+  const saved = localStorage.getItem(TEMPLATES_KEY);
+  if (saved) templatesData = JSON.parse(saved) || [];
+  if (!Array.isArray(templatesData)) templatesData = [];
 } catch (e) {
-  console.error('Failed to load history from localStorage', e);
+  console.error('Failed to load templates', e);
+  templatesData = [];
 }
+
+function persistTemplates() {
+  try {
+    localStorage.setItem(TEMPLATES_KEY, JSON.stringify(templatesData));
+  } catch (e) {
+    console.error('Failed to save templates', e);
+  }
+}
+
+function saveLastSettings() {
+  try {
+    localStorage.setItem(LAST_SETTINGS_KEY, JSON.stringify({
+      voice: els.voice.value,
+      rate: els.rate.value,
+      pitch: els.pitch.value,
+      voiceLocked: voiceLocked
+    }));
+  } catch (e) {}
+}
+
+function restoreLastSettings() {
+  try {
+    const saved = localStorage.getItem(LAST_SETTINGS_KEY);
+    if (!saved) return;
+    const s = JSON.parse(saved);
+    if (s.voice) {
+      const exists = Array.from(els.voice.options).some(o => o.value === s.voice);
+      if (!exists && s.voice) {
+        const o = document.createElement('option');
+        o.value = s.voice;
+        o.textContent = VOICE_LABELS[s.voice] || s.voice;
+        els.voice.appendChild(o);
+      }
+      els.voice.value = s.voice;
+    }
+    if (s.rate !== undefined) els.rate.value = s.rate;
+    if (s.pitch !== undefined) els.pitch.value = s.pitch;
+    syncSliderLabels();
+    if (s.voiceLocked) {
+      voiceLocked = true;
+    }
+    applyVoiceLock();
+  } catch (e) {}
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function applyVoiceLock() {
+  els.voice.disabled = voiceLocked || isBusy;
+  els.rate.disabled = voiceLocked || isBusy;
+  els.pitch.disabled = voiceLocked || isBusy;
+  els.voiceLockBtn.classList.toggle('locked', voiceLocked);
+  els.voiceLockBtn.title = voiceLocked ? 'Разблокировать параметры' : 'Заблокировать параметры';
+  els.voiceLockIcon.textContent = voiceLocked ? 'lock' : 'lock_open';
+}
+
+els.voiceLockBtn.addEventListener('click', () => {
+  voiceLocked = !voiceLocked;
+  applyVoiceLock();
+  saveLastSettings();
+});
+
+function renderTemplates() {
+  els.templateList.innerHTML = '';
+  if (templatesData.length === 0) {
+    els.templateList.innerHTML = '<div class="status">Нет сохранённых шаблонов</div>';
+    return;
+  }
+  templatesData.forEach((tpl, index) => {
+    const el = document.createElement('div');
+    el.className = 'template-item';
+    const voiceLabel = VOICE_LABELS[tpl.voice] || tpl.voice || '';
+    const rateLabel = formatRateValue(tpl.rate);
+    const pitchLabel = formatPitchValue(tpl.pitch);
+    el.innerHTML = `
+      <div class="template-info">
+        <div class="template-name">${escapeHtml(tpl.name)}</div>
+        <div class="template-meta">${escapeHtml(voiceLabel)} • ${escapeHtml(rateLabel)} • ${escapeHtml(pitchLabel)}</div>
+      </div>
+      <div class="template-actions">
+        <button class="btn-secondary btn-icon load-tpl" data-index="${index}" title="Применить шаблон">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </button>
+        <button class="btn-ghost btn-icon del-tpl" data-index="${index}" title="Удалить шаблон">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+        </button>
+      </div>
+    `;
+    els.templateList.appendChild(el);
+  });
+
+  els.templateList.querySelectorAll('.load-tpl').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const idx = Number(e.currentTarget.getAttribute('data-index'));
+      applyTemplate(templatesData[idx]);
+    });
+  });
+
+  els.templateList.querySelectorAll('.del-tpl').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const idx = Number(e.currentTarget.getAttribute('data-index'));
+      const removed = templatesData[idx];
+      templatesData.splice(idx, 1);
+      persistTemplates();
+      renderTemplates();
+      setStatus(`Шаблон "${removed ? removed.name : ''}" удалён.`, 'ok');
+    });
+  });
+}
+
+function applyTemplate(tpl) {
+  if (!tpl) return;
+  const exists = Array.from(els.voice.options).some(o => o.value === tpl.voice);
+  if (!exists && tpl.voice) {
+    const o = document.createElement('option');
+    o.value = tpl.voice;
+    o.textContent = VOICE_LABELS[tpl.voice] || tpl.voice;
+    els.voice.appendChild(o);
+  }
+  els.voice.value = tpl.voice;
+  els.rate.value = tpl.rate;
+  els.pitch.value = tpl.pitch;
+  syncSliderLabels();
+  // Сразу блокируем параметры, чтобы не менять вручную
+  voiceLocked = true;
+  applyVoiceLock();
+  saveLastSettings();
+  setStatus(`Шаблон "${tpl.name}" применён.`, 'ok');
+}
+
+els.saveTemplateBtn.addEventListener('click', () => {
+  const name = els.templateName.value.trim();
+  if (!name) { setStatus('Введите название шаблона.', 'err'); els.templateName.focus(); return; }
+  templatesData.unshift({
+    id: Date.now(),
+    name: name,
+    voice: els.voice.value,
+    rate: els.rate.value,
+    pitch: els.pitch.value
+  });
+  persistTemplates();
+  renderTemplates();
+  els.templateName.value = '';
+  setStatus(`Шаблон "${name}" сохранён.`, 'ok');
+});
+
+els.templateName.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') els.saveTemplateBtn.click();
+});
 
 function addToHistory(text, voice, url) {
   const newItem = {
@@ -588,12 +859,6 @@ function addToHistory(text, voice, url) {
     historyData = historyData.slice(0, 20);
   }
   
-  try {
-    localStorage.setItem('zelvia_history', JSON.stringify(historyData));
-  } catch(e) {
-    console.error('Failed to save history', e);
-  }
-  
   renderHistory();
 }
 
@@ -601,8 +866,9 @@ els.text.addEventListener('input', () => {
   els.charcount.textContent = els.text.value.length;
 });
 
-els.rate.addEventListener('input', syncSliderLabels);
-els.pitch.addEventListener('input', syncSliderLabels);
+els.rate.addEventListener('input', () => { syncSliderLabels(); saveLastSettings(); });
+els.pitch.addEventListener('input', () => { syncSliderLabels(); saveLastSettings(); });
+els.voice.addEventListener('change', saveLastSettings);
 
 els.clearBtn.addEventListener('click', () => {
   els.text.value = '';
@@ -631,12 +897,13 @@ function syncSliderLabels() {
 }
 
 function setBusy(busy) {
+  isBusy = busy;
   els.genBtn.disabled = busy;
   els.genBtn.textContent = busy ? 'Генерация…' : 'Сгенерировать';
   els.text.disabled = busy;
-  els.voice.disabled = busy;
-  els.rate.disabled = busy;
-  els.pitch.disabled = busy;
+  els.voice.disabled = busy || voiceLocked;
+  els.rate.disabled = busy || voiceLocked;
+  els.pitch.disabled = busy || voiceLocked;
   els.clearBtn.disabled = busy;
   textPanel.classList.toggle('is-busy', busy);
   paramsPanel.classList.toggle('is-busy', busy);
@@ -762,9 +1029,6 @@ function renderHistory() {
         currentBlobUrl = null;
       }
       historyData.splice(idx, 1);
-      try {
-        localStorage.setItem('zelvia_history', JSON.stringify(historyData));
-      } catch(err) {}
       renderHistory();
     });
   });
@@ -798,13 +1062,20 @@ function fillSelect(select, options, selected) {
 async function loadVoices() {
   fillSelect(els.voice, FALLBACK_VOICES);
   syncSliderLabels();
+  restoreLastSettings();
   renderHistory();
+  renderTemplates();
 
   try {
     const res = await fetch(`${API_BASE}/api/voices`);
     if (!res.ok) throw new Error('bad status ' + res.status);
     const data = await res.json();
-    if (data.voices && data.voices.length) fillSelect(els.voice, data.voices);
+    if (data.voices && data.voices.length) {
+      const current = els.voice.value;
+      fillSelect(els.voice, data.voices, data.voices.includes(current) ? current : data.voices[0]);
+      // Повторно применяем сохранённые настройки поверх серверного списка
+      restoreLastSettings();
+    }
   } catch (e) {
     setStatus('Сервис временно недоступен, попробуйте позже.', 'err');
   }
