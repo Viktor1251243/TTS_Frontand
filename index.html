@@ -390,7 +390,7 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 12px;
-    margin-top: 12px;
+    margin: 0 0 16px;
     display: none;
     align-items: center;
     gap: 12px;
@@ -582,6 +582,19 @@
 </div>
 </div>
 </div>
+<div class="player-ui active" id="playerUi">
+<div class="player-controls">
+<button class="btn-secondary btn-icon" id="playPauseBtn" type="button">
+<svg fill="currentColor" height="20" id="playIcon" style="display: block;" viewbox="0 0 24 24" width="20"><path d="M8 5v14l11-7z"></path></svg>
+<svg fill="currentColor" height="20" id="pauseIcon" style="display: none;" viewbox="0 0 24 24" width="20"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+</button>
+</div>
+<div class="player-progress-container">
+<span class="player-time" id="currentTime">0:00</span>
+<input class="progress-bar" id="progressBar" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="player-time" id="durationTime">0:00</span>
+</div>
+</div>
 <div class="panel" data-panel="params">
 <div class="panel-label-row"><div class="panel-label">Параметры голоса</div><div class="lock-wrap"><span class="lock-label">Блокировка</span><button class="lock-btn" id="voiceLockBtn" title="Заблокировать параметры" type="button"><span class="material-symbols-outlined" id="voiceLockIcon">lock_open</span></button></div></div>
 <div class="grid">
@@ -614,19 +627,6 @@
 <div class="template-list" id="templateList"></div>
 </div>
 <div class="status ok" id="status">Готово.</div>
-<div class="player-ui active" id="playerUi">
-<div class="player-controls">
-<button class="btn-secondary btn-icon" id="playPauseBtn" type="button">
-<svg fill="currentColor" height="20" id="playIcon" style="display: block;" viewbox="0 0 24 24" width="20"><path d="M8 5v14l11-7z"></path></svg>
-<svg fill="currentColor" height="20" id="pauseIcon" style="display: none;" viewbox="0 0 24 24" width="20"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
-</button>
-</div>
-<div class="player-progress-container">
-<span class="player-time" id="currentTime">0:00</span>
-<input class="progress-bar" id="progressBar" max="100" min="0" step="0.1" type="range" value="0"/>
-<span class="player-time" id="durationTime">0:00</span>
-</div>
-</div>
 <div class="history-section">
 <div class="panel-label" style="margin-bottom: 16px;">История</div>
 <div class="history-list" id="historyList"><div class="status">История пуста</div></div>
