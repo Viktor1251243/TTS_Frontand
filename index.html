@@ -358,9 +358,51 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     font-size: 24px;
     font-weight: bold;
     text-shadow: 0 0 5px rgba(255, 255, 255, 0.2), 0 0 10px rgba(255, 255, 255, 0.1);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .theme-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .theme-btn .material-symbols-outlined {
+    font-size: 20px;
+  }
+  .header-actions .tg-link {
+    height: 36px;
+    padding: 0 14px;
+    box-sizing: border-box;
+  }
+  .brand-link {
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .brand-link:hover {
+    opacity: 0.85;
+  }
+  .brand-link:active {
+    transform: scale(0.98);
+  }
+  @media (max-width: 420px) {
+    .header-title { font-size: 20px; gap: 8px; }
+    .header-actions { gap: 6px; }
+    .header-actions .tg-link { padding: 0 10px; font-size: 12px; }
   }
   .header-desc {
     text-align: left;
@@ -565,7 +607,24 @@
 <body>
 <div class="console">
 <header class="header-container" translate="no">
-<div class="header-title"><div><span class="" style="background: linear-gradient(90deg, #BB9AF7, #7AA2F7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.05em;">VITORA TTS</span></div><button class="btn-secondary btn-icon" id="themeToggle" style="width: 40px; height: 40px; border-radius: 50%; margin-right: 8px;" title="Переключить тему"><span class="material-symbols-outlined" id="themeIcon">light_mode</span></button><a aria-label="Telegram channel" class="tg-link" href="https://t.me/zelvia_ai" id="tg_link" target="_blank"><svg height="18" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2m4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19c-.14.75-.42 1-.68 1.03c-.58.05-1.02-.38-1.58-.75c-.88-.58-1.38-.94-2.23-1.5c-.99-.65-.35-1.01.22-1.59c.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02c-.09.02-1.49.95-4.22 2.79c-.4.27-.76.41-1.08.4c-.36-.01-1.04-.2-1.55-.37c-.63-.2-1.12-.31-1.08-.66c.02-.18.27-.36.74-.55c2.92-1.27 4.86-2.11 5.83-2.51c2.78-1.16 3.35-1.36 3.73-1.36c.08 0 .27.02.39.12c.1.08.13.19.14.27c-.01.06.01.24 0 .38" fill="#58bced"></path></svg><span class="">Поддержка</span></a></div>
+<div class="header-title">
+  <div>
+    <a href="https://zelvia-ai.zelvia.workers.dev/" class="brand-link" title="Перейти на сайт">
+      <span style="background: linear-gradient(90deg, #BB9AF7, #7AA2F7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.05em;">VITORA TTS</span>
+    </a>
+  </div>
+  <div class="header-actions">
+    <button class="btn-secondary btn-icon theme-btn" id="themeToggle" title="Переключить тему" type="button">
+      <span class="material-symbols-outlined" id="themeIcon">light_mode</span>
+    </button>
+    <a aria-label="Telegram channel" class="tg-link" href="https://t.me/zelvia_ai" id="tg_link" target="_blank">
+      <svg height="18" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2m4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19c-.14.75-.42 1-.68 1.03c-.58.05-1.02-.38-1.58-.75c-.88-.58-1.38-.94-2.23-1.5c-.99-.65-.35-1.01.22-1.59c.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02c-.09.02-1.49.95-4.22 2.79c-.4.27-.76.41-1.08.4c-.36-.01-1.04-.2-1.55-.37c-.63-.2-1.12-.31-1.08-.66c.02-.18.27-.36.74-.55c2.92-1.27 4.86-2.11 5.83-2.51c2.78-1.16 3.35-1.36 3.73-1.36c.08 0 .27.02.39.12c.1.08.13.19.14.27c-.01.06.01.24 0 .38" fill="#58bced"/>
+      </svg>
+      <span>Поддержка</span>
+    </a>
+  </div>
+</div>
 <!-- Описание -->
 <p class="header-desc">Озвучка текста виртуальным голосом</p>
 <p class="header-desc">При ошибки генераций попробуйте добавить точку в конце!</p>
